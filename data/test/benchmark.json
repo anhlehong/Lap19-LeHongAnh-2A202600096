@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "query_type": "flat_rag_ok",
+    "question": "What is OpenAI?",
+    "expected_answer": "OpenAI is an AI research laboratory founded in December 2015 in San Francisco, initially as a non-profit.",
+    "reason_graph_wins": "Direct extraction. Both Flat RAG and GraphRAG will pass."
+  },
+  {
+    "id": 2,
+    "query_type": "multi_hop_graph_wins",
+    "question": "AI companies co-founded by former Google employees",
+    "expected_answer": "OpenAI (Ilya Sutskever), Anthropic (Dario Amodei), and Perplexity AI (Aravind Srinivas).",
+    "reason_graph_wins": "Flat RAG sees 'Google' mostly in File 2, missing the historical employee links in Files 1, 3, and 4. GraphRAG queries the 'WORKED_AT -> Google' edges."
+  },
+  {
+    "id": 3,
+    "query_type": "temporal_multi_hop",
+    "question": "Which major event happened at the company led by Sam Altman exactly four days before he was reinstated as CEO?",
+    "expected_answer": "He was fired by the board of directors on November 17, 2023.",
+    "reason_graph_wins": "GraphRAG processes the timestamps as node properties (Nov 17 vs Nov 22). Flat RAG struggles with date arithmetic across chunks."
+  },
+  {
+    "id": 4,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Who is the CEO of the cloud provider that invested $10 billion into the creator of GPT-4 on January 23, 2023?",
+    "expected_answer": "Satya Nadella",
+    "reason_graph_wins": "Creator of GPT-4 -> OpenAI -> Cloud provider investing $10B -> Microsoft -> CEO -> Satya Nadella."
+  },
+  {
+    "id": 5,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Which company released an open-source model exactly one month and fourteen days after the launch of the Claude 3 model family?",
+    "expected_answer": "Meta Platforms Inc. (Released Llama 3 on April 18, 2024, after Claude 3 on March 4, 2024).",
+    "reason_graph_wins": "Requires querying two exact dates and performing time-delta reasoning across File 3 and File 4."
+  },
+  {
+    "id": 6,
+    "query_type": "multi_hop_graph_wins",
+    "question": "The hedge fund High-Flyer Capital Management backs a company based in which city?",
+    "expected_answer": "Hangzhou, China",
+    "reason_graph_wins": "High-Flyer -> backs DeepSeek -> based in Hangzhou (File 5)."
+  },
+  {
+    "id": 7,
+    "query_type": "multi_hop_graph_wins",
+    "question": "What is the name of the chief scientist at the company that released the Llama 3 family of models?",
+    "expected_answer": "Yann LeCun",
+    "reason_graph_wins": "Llama 3 -> released by Meta/FAIR -> Chief AI Scientist -> Yann LeCun."
+  },
+  {
+    "id": 8,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Name two corporate investors that funded the startup founded by Dario and Daniela Amodei in late 2023.",
+    "expected_answer": "Amazon (September 2023) and Google (October 2023).",
+    "reason_graph_wins": "Founders Dario & Daniela -> Anthropic -> Corporate Investors in late 2023 -> Amazon & Google."
+  },
+  {
+    "id": 9,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Which AI startup uses Retrieval-Augmented Generation and raised funds at a $520 million valuation?",
+    "expected_answer": "Perplexity AI",
+    "reason_graph_wins": "Entity link between 'uses RAG' and the specific valuation figure in File 4."
+  },
+  {
+    "id": 10,
+    "query_type": "temporal_multi_hop",
+    "question": "Who was the CEO of the company that acquired DeepMind in January 2014?",
+    "expected_answer": "Sundar Pichai (CEO of Alphabet/Google)",
+    "reason_graph_wins": "DeepMind acquired by Google -> Google parent is Alphabet -> CEO is Sundar Pichai."
+  },
+  {
+    "id": 11,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Before co-founding the conversational search engine that cites real-time web sources, which three labs did Aravind Srinivas work at?",
+    "expected_answer": "OpenAI, Google DeepMind, and Google Brain.",
+    "reason_graph_wins": "Conversational search engine -> Perplexity -> Co-founder Aravind Srinivas -> Prior workplaces."
+  },
+  {
+    "id": 12,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Which specific hardware is used to train models for the company that pioneers 'Constitutional AI'?",
+    "expected_answer": "AWS Trainium and Inferentia chips.",
+    "reason_graph_wins": "Constitutional AI -> Anthropic -> Hardware used -> AWS Trainium & Inferentia."
+  },
+  {
+    "id": 13,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Which AI model features a 1-million token context window and is developed by the entity created from an April 2023 merger?",
+    "expected_answer": "Gemini 1.5 Pro",
+    "reason_graph_wins": "April 2023 merger -> Google DeepMind -> 1-million token model -> Gemini 1.5 Pro."
+  },
+  {
+    "id": 14,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Who published the 'Attention Is All You Need' paper and what revolutionary architecture did it introduce?",
+    "expected_answer": "A team of Google researchers (including Ashish Vaswani and Noam Shazeer) introducing the Transformer architecture.",
+    "reason_graph_wins": "Links the paper title to the specific researchers and the resulting architecture (File 2)."
+  },
+  {
+    "id": 15,
+    "query_type": "multi_hop_graph_wins",
+    "question": "The person who officially launched xAI in July 2023 previously left the board of which company?",
+    "expected_answer": "OpenAI (left in 2018).",
+    "reason_graph_wins": "Launched xAI -> Elon Musk -> Left board of -> OpenAI."
+  },
+  {
+    "id": 16,
+    "query_type": "flat_rag_ok",
+    "question": "How many parameters does the DeepSeek-V3 model have, and when was it released?",
+    "expected_answer": "671 billion parameters, released in late December 2024.",
+    "reason_graph_wins": "Direct extraction from File 5."
+  },
+  {
+    "id": 17,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Which CEO oversaw the transformation of a non-profit AI lab into a capped-profit model before receiving a massive investment from Azure's parent company?",
+    "expected_answer": "Sam Altman",
+    "reason_graph_wins": "Non-profit to capped-profit -> OpenAI -> CEO during Azure/Microsoft investment -> Sam Altman."
+  },
+  {
+    "id": 18,
+    "query_type": "multi_hop_graph_wins",
+    "question": "What is the name of the model that briefly surpassed GPT-4 and who was its lead developer's previous employer?",
+    "expected_answer": "Claude 3; Lead developer Dario Amodei previously worked at OpenAI and Google.",
+    "reason_graph_wins": "Surpassed GPT-4 -> Claude 3 -> Developed by Anthropic (Dario Amodei) -> Previous employer OpenAI/Google."
+  },
+  {
+    "id": 19,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Which founder of a Chinese AI startup built a model using pure reinforcement learning techniques in early 2025?",
+    "expected_answer": "Liang Wen鋒",
+    "reason_graph_wins": "Pure reinforcement learning in 2025 -> DeepSeek-R1 -> DeepSeek founder -> Liang Wen鋒."
+  },
+  {
+    "id": 20,
+    "query_type": "multi_hop_graph_wins",
+    "question": "Who are the three original co-founders of the London-based startup that later merged with Google Brain?",
+    "expected_answer": "Demis Hassabis, Shane Legg, and Mustafa Suleyman.",
+    "reason_graph_wins": "Merged with Google Brain -> DeepMind -> Original founders -> Demis, Shane, Mustafa."
+  }
+]
